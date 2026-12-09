@@ -1,0 +1,6 @@
+{
+  "name": "Teaching — American and British English",
+  "description": "Plataforma digital e acadêmica oficial da Teaching Escola de Inglês em São Carlos - SP. Inglês americano e britânico para todas as idades, presencial e online, método próprio e parceria Cambridge. Portal do aluno e painel administrativo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
