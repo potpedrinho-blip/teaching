@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Award, Compass, HeartHandshake, Mic2, BookOpen, Check, Layers, ChevronRight, MessageCircle } from 'lucide-react';
+import { Award, Compass, HeartHandshake, Mic2, BookOpen, Check, Layers, MessageCircle } from 'lucide-react';
 import { SiteSettings } from '../types/database';
+import cambridgePrepImg from '../assets/images/cambridge_prep_class_1793382648876.jpg';
 
 interface AboutSectionProps {
   settings: SiteSettings;
@@ -33,88 +34,44 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ settings }) => {
   return (
     <div className="space-y-24 py-16 lg:py-24">
       {/* 1. SOBRE A TEACHING */}
-      <section id="sobre" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Photo Showcase */}
-          <div className="lg:col-span-5 order-2 lg:order-1">
-            <div className="relative">
-              <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-xl bg-white">
-                <img
-                  src="/src/assets/images/american_british_culture_1793382649209.jpg"
-                  alt="Espaço cultural e de estudos na Teaching São Carlos"
-                  className="w-full aspect-[4/3] object-cover"
-                  referrerPolicy="no-referrer"
-                />
-              </div>
-              <div className="absolute -bottom-6 -right-4 sm:bottom-6 sm:-right-6 bg-gradient-to-r from-orange-600 via-orange-500 to-red-600 text-white p-5 rounded-2xl shadow-xl max-w-xs border border-orange-400/40">
-                <div className="font-display font-black text-lg leading-tight">
-                  Aprenda sem medo de falar.
-                </div>
-                <p className="text-xs text-orange-100 mt-1 leading-relaxed">
-                  Teaching — American and British English. Presencial em São Carlos e Online ao vivo.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Text Content */}
-          <div className="lg:col-span-7 order-1 lg:order-2 space-y-6">
-            <div className="space-y-2">
-              <div className="text-xs uppercase font-extrabold tracking-widest text-orange-600">
-                Sobre a Teaching
-              </div>
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#0f2c59] tracking-tight text-balance">
-                Uma escola pensada e feita para atender a todas as idades e perfis.
-              </h2>
-            </div>
-
+      <section id="sobre" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="space-y-6">
+          <div className="space-y-3 text-center sm:text-left">
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-orange-600 tracking-tight">
+              Sobre a Teaching
+            </h2>
+            <p className="font-display font-bold text-xl sm:text-2xl text-[#0f2c59] tracking-tight text-balance leading-snug">
+              Uma escola pensada e feita para atender a todas as idades e perfis.
+            </p>
             <p className="text-base sm:text-lg text-[#0f2c59]/90 font-medium leading-relaxed">
               Buscamos atender o aluno da forma que ele precisa para que suas aspirações e sonhos sejam conquistados.
             </p>
+          </div>
 
-            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Localizada na <strong className="text-[#0f2c59] font-semibold">Avenida Dr. Carlos Botelho, 2490 – São Carlos/SP</strong>,
-              a Teaching une acolhimento, método próprio e alinhamento ao Quadro Comum Europeu (CEFR) para que cada estudante
-              aprenda inglês com confiança real, sem medo de falar.
-            </p>
-
-            {/* Nossos Diferenciais - Official Copy */}
-            <div className="p-6 rounded-2xl bg-slate-100 border border-slate-200 space-y-4">
-              <h3 className="font-display font-extrabold text-lg text-orange-600 uppercase tracking-wide">
-                Nossos diferenciais
-              </h3>
-              <div className="space-y-3">
-                <div className="flex items-start gap-3">
-                  <HeartHandshake className="w-5 h-5 text-orange-600 shrink-0 mt-0.5" />
-                  <span className="text-sm sm:text-base font-semibold text-[#0f2c59]">
-                    Atendimento com empatia e acolhimento
-                  </span>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Compass className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
-                  <span className="text-sm sm:text-base font-semibold text-[#0f2c59]">
-                    Buscamos atender todas as necessidades e expectativas do aluno
-                  </span>
-                </div>
-                <div className="flex items-start gap-3">
-                  <BookOpen className="w-5 h-5 text-[#0f2c59] shrink-0 mt-0.5" />
-                  <span className="text-sm sm:text-base font-semibold text-[#0f2c59]">
-                    O aluno recebe todas as orientações de estudos para alcançar a plena autonomia do idioma.
-                  </span>
-                </div>
+          {/* Nossos Diferenciais - Official Copy */}
+          <div className="p-6 sm:p-8 rounded-2xl bg-slate-100 border border-slate-200 space-y-4">
+            <h3 className="font-display font-extrabold text-lg text-orange-600 uppercase tracking-wide">
+              Nossos diferenciais
+            </h3>
+            <div className="space-y-3">
+              <div className="flex items-start gap-3">
+                <HeartHandshake className="w-5 h-5 text-orange-600 shrink-0 mt-0.5" />
+                <span className="text-sm sm:text-base font-semibold text-[#0f2c59]">
+                  Atendimento com empatia e acolhimento
+                </span>
               </div>
-            </div>
-
-            <div className="pt-1">
-              <a
-                href="https://wa.me/5516994065551?text=Olá!%20Gostaria%20de%20agendar%20uma%20visita%20para%20conhecer%20a%20Teaching%20em%20São%20Carlos."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-bold text-[#0f2c59] hover:text-orange-600 group transition-colors"
-              >
-                <span>Venha conhecer a Teaching na Av. Dr. Carlos Botelho, 2490</span>
-                <ChevronRight className="w-4 h-4 text-orange-500 group-hover:translate-x-1 transition-transform" />
-              </a>
+              <div className="flex items-start gap-3">
+                <Compass className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+                <span className="text-sm sm:text-base font-semibold text-[#0f2c59]">
+                  Buscamos atender todas as necessidades e expectativas do aluno
+                </span>
+              </div>
+              <div className="flex items-start gap-3">
+                <BookOpen className="w-5 h-5 text-[#0f2c59] shrink-0 mt-0.5" />
+                <span className="text-sm sm:text-base font-semibold text-[#0f2c59]">
+                  O aluno recebe todas as orientações de estudos para alcançar a plena autonomia do idioma.
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -362,7 +319,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ settings }) => {
             <div className="lg:col-span-4 flex justify-center">
               <div className="relative w-full max-w-xs aspect-[4/3] rounded-2xl overflow-hidden border-2 border-orange-400/30 shadow-2xl">
                 <img
-                  src="/src/assets/images/cambridge_prep_class_1793382648876.jpg"
+                  src={cambridgePrepImg}
                   alt="Estudantes preparando-se para Cambridge na Teaching"
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"

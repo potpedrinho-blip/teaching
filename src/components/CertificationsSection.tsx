@@ -65,12 +65,7 @@ export const CertificationsSection: React.FC = () => {
             Trabalhamos de acordo com o Quadro Comum Europeu – Referência Internacional de Nível de Conhecimento e Carga Horária.
           </p>
 
-          <p className="text-sm sm:text-base text-[#0f2c59]/90 font-medium leading-relaxed">
-            O aluno alcança o nível de conhecimento e é preparado para alcançar a Certificação Internacional que pretende —{' '}
-            <strong className="font-bold text-[#0f2c59]">Cambridge, TOEFL iBT, TOEIC e outras</strong>.
-          </p>
-
-          <div className="pt-2">
+          <div className="pt-1">
             <a
               href="https://www.britishcouncil.org.br/quadro-comum-europeu-de-referencia-para-linguas-cefr"
               target="_blank"
@@ -82,6 +77,11 @@ export const CertificationsSection: React.FC = () => {
               <ExternalLink className="w-3.5 h-3.5 text-orange-600 shrink-0" />
             </a>
           </div>
+
+          <p className="text-sm sm:text-base text-[#0f2c59]/90 font-medium leading-relaxed">
+            O aluno alcança o nível de conhecimento e é preparado para alcançar a Certificação Internacional que pretende —{' '}
+            <strong className="font-bold text-[#0f2c59]">Cambridge, TOEFL iBT, TOEIC e outras</strong>.
+          </p>
         </div>
 
         {/* Main Sketch 4 Layout: "Alcance / Seja Proficiente" -> Levels & Equivalent Certifications */}

@@ -1,185 +1,192 @@
-import React from 'react';
-import { Instagram, MessageCircle, MapPin, Sparkles, Globe2, Briefcase, Plane, MessageSquare, Smile, GraduationCap } from 'lucide-react';
+import React, { useState } from 'react';
+import { Sparkles, Globe2, Briefcase, Plane, MessageSquare, Smile, GraduationCap, ChevronDown, ChevronUp } from 'lucide-react';
 import { SiteSettings } from '../types/database';
+import heroSchoolImg from '../assets/images/hero_teaching_school_1793382647995.jpg';
 
 interface HeroProps {
   settings: SiteSettings;
   onExploreCourses: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ settings, onExploreCourses }) => {
+const WhatsAppIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+    <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406 0 .578.016.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.328.391-.469.516-.156.156-.313.328-.141.641.172.313.781 1.297 1.688 2.094 1.156 1.031 2.141 1.359 2.453 1.516.313.156.5.125.688-.078.188-.203.781-.906.984-1.219.203-.313.422-.266.703-.156.281.109 1.813.859 2.125 1.016.313.156.516.234.594.359.078.125.078.734-.172 1.438z" />
+  </svg>
+);
+
+const USFlagIcon: React.FC<{ className?: string }> = ({ className = 'w-6 h-4' }) => (
+  <svg viewBox="0 0 640 480" className={`${className} rounded-xs shadow-xs shrink-0`} aria-label="Bandeira dos Estados Unidos">
+    <path fill="#bd3d44" d="M0 0h640v480H0" />
+    <path stroke="#fff" strokeWidth="37" d="M0 55.3h640M0 129h640M0 203h640M0 277h640M0 351h640M0 425h640" />
+    <path fill="#192f5d" d="M0 0h364.8v258.5H0" />
+    <g fill="#fff">
+      <circle cx="46" cy="36" r="10" /><circle cx="106" cy="36" r="10" /><circle cx="166" cy="36" r="10" /><circle cx="226" cy="36" r="10" /><circle cx="286" cy="36" r="10" />
+      <circle cx="76" cy="74" r="10" /><circle cx="136" cy="74" r="10" /><circle cx="196" cy="74" r="10" /><circle cx="256" cy="74" r="10" /><circle cx="316" cy="74" r="10" />
+      <circle cx="46" cy="112" r="10" /><circle cx="106" cy="112" r="10" /><circle cx="166" cy="112" r="10" /><circle cx="226" cy="112" r="10" /><circle cx="286" cy="112" r="10" />
+      <circle cx="76" cy="150" r="10" /><circle cx="136" cy="150" r="10" /><circle cx="196" cy="150" r="10" /><circle cx="256" cy="150" r="10" /><circle cx="316" cy="150" r="10" />
+      <circle cx="46" cy="188" r="10" /><circle cx="106" cy="188" r="10" /><circle cx="166" cy="188" r="10" /><circle cx="226" cy="188" r="10" /><circle cx="286" cy="188" r="10" />
+      <circle cx="76" cy="224" r="10" /><circle cx="136" cy="224" r="10" /><circle cx="196" cy="224" r="10" /><circle cx="256" cy="224" r="10" /><circle cx="316" cy="224" r="10" />
+    </g>
+  </svg>
+);
+
+const UKFlagIcon: React.FC<{ className?: string }> = ({ className = 'w-6 h-4' }) => (
+  <svg viewBox="0 0 640 480" className={`${className} rounded-xs shadow-xs shrink-0`} aria-label="Bandeira do Reino Unido">
+    <path fill="#012169" d="M0 0h640v480H0z" />
+    <path fill="#FFF" d="m75 0 244 181L562 0h78v62L400 241l240 178v61h-80L320 301 81 480H0v-60l239-178L0 64V0h75z" />
+    <path fill="#C8102E" d="m424 281 216 159v40L369 281h55zm-184 20 6 35L54 480H0l240-179zM640 0v3L391 191l2-44L590 0h50zM0 0l239 176h-60L0 42V0z" />
+    <path fill="#FFF" d="M241 0v480h160V0H241zM0 160v160h640V160H0z" />
+    <path fill="#C8102E" d="M0 193v96h640v-96H0zM273 0v480h96V0h-96z" />
+  </svg>
+);
+
+export const Hero: React.FC<HeroProps> = ({ settings }) => {
+  const [openBoxes, setOpenBoxes] = useState<Record<string, boolean>>({});
+
+  const toggleBox = (title: string) => {
+    setOpenBoxes((prev) => ({
+      ...prev,
+      [title]: !prev[title],
+    }));
+  };
+
   const programBoxes = [
     {
       title: 'Kids',
       icon: Smile,
-      text: 'Trabalhamos com aulas dinâmicas, interativas e lúdicas. O aluno evolui a cada etapa no entendimento, compreensão e fala.',
-      accent: 'border-orange-400/70 hover:border-orange-500',
-      badge: 'bg-orange-500 text-white',
+      text: 'Trabalhamos com aulas dinâmicas, interativas e lúdicas.\nO aluno evolui a cada etapa no entendimento, compreensão e fala',
+      squareColor: 'bg-orange-500 text-white border-orange-400/50',
     },
     {
       title: 'Teens',
       icon: Sparkles,
       text: 'O aluno desenvolve a cada etapa na fala, na audição, na leitura e na escrita no correto processo do alcance da fluência.',
-      accent: 'border-blue-500/50 hover:border-[#0f2c59]',
-      badge: 'bg-[#0f2c59] text-white',
+      squareColor: 'bg-blue-500 text-white border-blue-400/50',
     },
     {
       title: 'Adults',
       icon: GraduationCap,
       text: 'Trabalhamos de forma personalizada, elaborando um planejamento de estudos para o alcance do objetivo acadêmico e/ou profissional do aluno, para todos os níveis de conhecimento.',
-      accent: 'border-red-400/70 hover:border-red-500',
-      badge: 'bg-red-600 text-white',
+      squareColor: 'bg-red-600 text-white border-red-400/50',
     },
     {
       title: 'Business',
       icon: Briefcase,
       text: 'Preparamos o adulto para o alcance de suas metas e objetivos. Planejamos a aula de acordo com a necessidade do aluno.',
-      accent: 'border-blue-500/50 hover:border-[#0f2c59]',
-      badge: 'bg-[#1e3a8a] text-white',
+      squareColor: 'bg-orange-500 text-white border-orange-400/50',
     },
     {
       title: 'Intercâmbio',
       icon: Plane,
       text: 'O aluno é preparado para estudo, trabalho e/ou turismo para o nível de conhecimento pretendido e cultura para onde viajará.',
-      accent: 'border-orange-400/70 hover:border-orange-500',
-      badge: 'bg-orange-600 text-white',
+      squareColor: 'bg-blue-500 text-white border-blue-400/50',
     },
     {
       title: 'Conversação',
       icon: MessageSquare,
-      text: 'Aulas focadas no listening e speaking. Todas as aulas da Teaching são focadas no entendimento, no ouvir e no falar. Para aulas focadas somente na conversação, orientamos para alunos a partir do intermediário.',
-      accent: 'border-red-400/70 hover:border-red-500',
-      badge: 'bg-red-700 text-white',
+      text: 'Aulas focadas no listening e speaking.\nTodas as aulas da Teaching são focadas no entendimento, no ouvir e no falar. Para aulas focadas somente na conversação, orientamos para alunos a partir do intermediário.',
+      squareColor: 'bg-red-600 text-white border-red-400/50',
     },
   ];
 
   return (
     <section
       id="inicio"
-      className="relative overflow-hidden bg-gradient-to-b from-[#d8ecfa] via-[#e8f4fc] to-[#cfe6f7] text-[#0f2c59] pt-10 pb-14 lg:pt-14 lg:pb-20 border-b border-sky-200"
+      className="relative overflow-hidden bg-slate-100 text-[#0f2c59] pt-10 pb-14 lg:pt-14 lg:pb-20 border-b border-slate-200"
     >
-      {/* Background photograph related to the school with soft light-blue atmospheric integration */}
+      {/* Background photograph related to the school blended over light gray */}
       <div className="absolute inset-0 pointer-events-none select-none">
         <img
-          src="/src/assets/images/hero_teaching_school_1793382647995.jpg"
+          src={heroSchoolImg}
           alt="Escola Teaching American and British English em São Carlos"
-          className="w-full h-full object-cover object-center opacity-20"
+          className="w-full h-full object-cover object-center opacity-10"
           referrerPolicy="no-referrer"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#d8ecfa]/85 via-[#e8f4fc]/78 to-[#cfe6f7]/92" />
+        <div className="absolute inset-0 bg-slate-100/85" />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col items-center space-y-10">
-        {/* Centered Teaching Logo & Institutional Header */}
+        {/* Centered School Title / Logo Header */}
         <div className="text-center flex flex-col items-center space-y-4 max-w-3xl mx-auto">
-          {/* Highlighted Centered Logo */}
-          <div className="flex flex-col items-center gap-3">
-            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-br from-[#0f2c59] via-[#1e3a8a] to-[#ea580c] text-white flex flex-col items-center justify-center shadow-xl border-4 border-white/90 relative">
-              <span className="font-display font-black text-4xl sm:text-5xl tracking-tight leading-none">
-                T
-              </span>
-              <span className="text-[11px] tracking-widest mt-0.5">🇺🇸🇬🇧</span>
-            </div>
-
-            <div className="space-y-1">
-              <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#0f2c59]">
-                {settings.school_name || 'Teaching'}
-              </h1>
+          <div className="space-y-2 flex flex-col items-center">
+            <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#0f2c59]">
+              {settings.school_name || 'Teaching'}
+            </h1>
+            <div className="flex items-center justify-center gap-2.5 flex-wrap">
               <p className="font-display font-bold text-base sm:text-xl text-orange-600 tracking-wide uppercase">
-                American and British English 🇺🇸🇬🇧
+                American and British English
               </p>
+              <div className="inline-flex items-center gap-1.5">
+                <USFlagIcon />
+                <UKFlagIcon />
+              </div>
             </div>
           </div>
 
-          {/* Subtle institutional subtitle / photo caption strip */}
-          <div className="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-white/85 backdrop-blur-sm border border-sky-200 text-xs sm:text-sm font-semibold text-[#0f2c59] shadow-xs">
-            <Globe2 className="w-4 h-4 text-orange-600 shrink-0" />
-            <span>Inglês para todas as idades • Presencial e online</span>
-            <span className="text-sky-300 hidden sm:inline">|</span>
-            <span className="text-red-600 font-bold">Aprenda sem medo de falar</span>
+          {/* Centered Dark-Blue Pill with White Text: Inglês para todas as idades • Presencial e online */}
+          <div className="inline-flex flex-wrap items-center justify-center gap-2.5 px-6 py-2.5 rounded-full bg-[#0f2c59] border border-blue-900 text-xs sm:text-sm font-semibold text-white shadow-md text-center">
+            <Globe2 className="w-4 h-4 text-orange-400 shrink-0" />
+            <span>Inglês para todas as idades</span>
+            <span className="text-orange-400 font-bold">•</span>
+            <span>Presencial e online</span>
           </div>
         </div>
 
-        {/* 6 Main Boxes Grid: Kids, Teens, Adults / Business, Intercâmbio, Conversação */}
-        <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        {/* 6 Collapsible Dark-Blue Boxes Grid: Kids, Teens, Adults, Business, Intercâmbio, Conversação */}
+        <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 items-start">
           {programBoxes.map((box) => {
             const Icon = box.icon;
+            const isOpen = !!openBoxes[box.title];
+
             return (
               <div
                 key={box.title}
-                className={`bg-white/92 backdrop-blur-md rounded-2xl border-2 ${box.accent} p-6 shadow-md hover:shadow-xl transition-all flex flex-col justify-between space-y-4`}
+                className="rounded-3xl bg-gradient-to-br from-[#0f2c59] via-[#133870] to-[#1e3a8a] text-white border-2 border-[#1e40af] hover:border-orange-400 shadow-lg hover:shadow-xl transition-all overflow-hidden"
               >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-3">
-                    <h2 className="font-display font-extrabold text-xl sm:text-2xl text-[#0f2c59]">
-                      {box.title}
-                    </h2>
-                    <span className={`w-9 h-9 rounded-xl ${box.badge} flex items-center justify-center shrink-0 shadow-xs`}>
+                <button
+                  type="button"
+                  onClick={() => toggleBox(box.title)}
+                  aria-expanded={isOpen}
+                  className="w-full p-5 sm:p-6 flex items-center justify-between gap-3 text-left cursor-pointer"
+                >
+                  <div className="flex items-center gap-3.5">
+                    <span className={`w-10 h-10 rounded-xl border ${box.squareColor} flex items-center justify-center shrink-0 shadow-xs`}>
                       <Icon className="w-5 h-5" />
                     </span>
+                    <h2 className="font-display font-extrabold text-xl sm:text-2xl text-white">
+                      {box.title}
+                    </h2>
                   </div>
 
-                  <p className="text-sm text-[#0f2c59]/90 leading-relaxed font-medium">
-                    {box.text}
-                  </p>
-                </div>
+                  <span className="w-8 h-8 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-orange-300 shrink-0">
+                    {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                  </span>
+                </button>
 
-                <div className="pt-3 border-t border-sky-100 flex items-center justify-between text-xs">
-                  <a
-                    href={`https://wa.me/5516994065551?text=${encodeURIComponent(
-                      `Olá! Conheci a Teaching pelo site e gostaria de saber mais sobre o programa ${box.title}.`
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-bold text-orange-600 hover:text-orange-700 hover:underline flex items-center gap-1"
-                  >
-                    <span>Saiba mais no WhatsApp</span>
-                  </a>
-                  <button
-                    onClick={onExploreCourses}
-                    className="font-semibold text-[#0f2c59]/75 hover:text-[#0f2c59] cursor-pointer"
-                  >
-                    Ver cursos →
-                  </button>
-                </div>
+                {isOpen && (
+                  <div className="px-5 sm:px-6 pb-6 pt-1 space-y-4 border-t border-white/15">
+                    <p className="text-sm text-slate-100 leading-relaxed font-medium pt-3 whitespace-pre-line">
+                      {box.text}
+                    </p>
+
+                    <div>
+                      <a
+                        href={`https://wa.me/5516994065551?text=${encodeURIComponent(
+                          `Olá! Conheci a Teaching pelo site e gostaria de saber mais sobre o programa ${box.title}.`
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-sm transition-colors"
+                      >
+                        <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                        <span>Saiba mais no WhatsApp</span>
+                      </a>
+                    </div>
+                  </div>
+                )}
               </div>
             );
           })}
-        </div>
-
-        {/* Centered School Highlight Photo & Action Buttons */}
-        <div className="w-full max-w-4xl mx-auto flex flex-col items-center space-y-6 pt-2">
-          {/* Action Buttons: Instagram (Red/Orange) & WhatsApp (Green) as drawn in Página 1 */}
-          <div className="w-full flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              href="https://www.instagram.com/teaching.ensinodeingles/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto min-w-[260px] px-7 py-4 rounded-2xl bg-white hover:bg-red-50 text-red-600 border-2 border-red-500 font-display font-bold text-sm sm:text-base transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-3"
-            >
-              <Instagram className="w-5 h-5 text-red-600 shrink-0" />
-              <span>Acesse nosso Instagram</span>
-            </a>
-
-            <a
-              href="https://wa.me/5516994065551?text=Olá!%20Conheci%20a%20Teaching%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20as%20aulas%20de%20inglês."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto min-w-[260px] px-7 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white border-2 border-emerald-700 font-display font-bold text-sm sm:text-base transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-3"
-            >
-              <MessageCircle className="w-5 h-5 text-white shrink-0" />
-              <span>Falar por WhatsApp</span>
-            </a>
-          </div>
-
-          {/* Official Address Centered at Bottom of Página 1 */}
-          <a
-            href="#localizacao"
-            className="inline-flex flex-wrap items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white/80 hover:bg-white border border-sky-200 text-xs sm:text-sm font-bold text-[#0f2c59] shadow-xs transition-colors text-center"
-          >
-            <MapPin className="w-4 h-4 text-red-600 shrink-0" />
-            <span>Avenida Dr. Carlos Botelho, 2490 – São Carlos/SP</span>
-          </a>
         </div>
       </div>
     </section>
