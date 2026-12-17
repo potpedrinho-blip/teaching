@@ -38,14 +38,14 @@ export const ModalidadesSection: React.FC = () => {
       title: 'Aulas Particulares',
       icon: UserCheck,
       description:
-        'Aulas personalizadas de acordo com a necessidade e tempo do aluno. Um planejamento feito para o aluno alcançar suas metas e objetivos',
+        'Aulas personalizadas de acordo com a necessidade e tempo do aluno. Um planejamento feito para o alcance de metas e objetivos.',
       detail: 'Ritmo individual e horários sob medida',
     },
     {
       title: 'Aulas em grupos',
       icon: Users,
       description:
-        'Interação dinâmica com a turma, estimulando a prática ativa do listening e speaking em ambiente acolhedor.',
+        'Interação dinâmica com a turma, estimulando a prática ativa do listening e speaking.',
       detail: 'Aprendizado colaborativo e comunicativo',
     },
   ];

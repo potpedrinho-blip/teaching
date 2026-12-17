@@ -28,8 +28,19 @@ export const Footer: React.FC<FooterProps> = ({
                   <span className="font-display font-black text-2xl text-white tracking-tight">
                     Teaching
                   </span>
-                  <span className="text-xs px-1.5 py-0.5 rounded bg-slate-800 text-orange-400 font-semibold">
-                    🇺🇸🇬🇧
+                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-slate-800 border border-slate-700">
+                    <svg viewBox="0 0 480 480" className="w-3.5 h-3.5 rounded-full shrink-0" aria-label="Estados Unidos">
+                      <path fill="#bd3d44" d="M0 0h480v480H0" />
+                      <path stroke="#fff" strokeWidth="37" d="M0 55.3h480M0 129h480M0 203h480M0 277h480M0 351h480M0 425h480" />
+                      <path fill="#192f5d" d="M0 0h260v258.5H0" />
+                    </svg>
+                    <svg viewBox="0 0 480 480" className="w-3.5 h-3.5 rounded-full shrink-0" aria-label="Reino Unido">
+                      <path fill="#012169" d="M0 0h480v480H0z" />
+                      <path fill="#FFF" d="m0 0 480 480M480 0 0 480" stroke="#FFF" strokeWidth="90" />
+                      <path fill="#C8102E" d="m0 0 480 480M480 0 0 480" stroke="#C8102E" strokeWidth="45" />
+                      <path fill="#FFF" d="M180 0v480h120V0H180zM0 180v120h480V180H0z" />
+                      <path fill="#C8102E" d="M0 200v80h480v-80H0zM200 0v480h80V0h-80z" />
+                    </svg>
                   </span>
                 </div>
                 <div className="text-[11px] font-medium text-slate-400 uppercase tracking-wider">

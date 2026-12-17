@@ -83,14 +83,14 @@ export const Navbar: React.FC<NavbarProps> = ({
           <a href="#modalidades" className="hover:text-[#0f2c59] transition-colors whitespace-nowrap">
             Modalidades
           </a>
+          <a href="#cursos" className="hover:text-[#0f2c59] transition-colors whitespace-nowrap">
+            Cursos
+          </a>
           <a href="#sobre" className="hover:text-[#0f2c59] transition-colors whitespace-nowrap">
             Sobre
           </a>
           <a href="#certificacoes" className="hover:text-[#0f2c59] transition-colors whitespace-nowrap">
             Certificações
-          </a>
-          <a href="#cursos" className="hover:text-[#0f2c59] transition-colors whitespace-nowrap">
-            Cursos
           </a>
           <a href="#faq" className="hover:text-[#0f2c59] transition-colors whitespace-nowrap">
             Perguntas
@@ -131,6 +131,13 @@ export const Navbar: React.FC<NavbarProps> = ({
               Modalidades
             </a>
             <a
+              href="#cursos"
+              onClick={() => setMobileMenuOpen(false)}
+              className="py-1 hover:text-orange-600 transition-colors"
+            >
+              Cursos Cadastrados
+            </a>
+            <a
               href="#sobre"
               onClick={() => setMobileMenuOpen(false)}
               className="py-1 hover:text-orange-600 transition-colors"
@@ -143,13 +150,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="py-1 hover:text-orange-600 transition-colors"
             >
               Certificações Internacionais
-            </a>
-            <a
-              href="#cursos"
-              onClick={() => setMobileMenuOpen(false)}
-              className="py-1 hover:text-orange-600 transition-colors"
-            >
-              Cursos Cadastrados
             </a>
             <a
               href="#faq"

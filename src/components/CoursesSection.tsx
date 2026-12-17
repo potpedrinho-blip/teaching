@@ -1,75 +1,50 @@
 import React, { useState } from 'react';
 import { Course } from '../types/database';
-import { BookOpen, Users, Clock, Globe, ArrowRight, Check, X, MessageSquare, Sparkles } from 'lucide-react';
+import { BookOpen, ArrowRight, Check, X, MessageSquare, Sparkles } from 'lucide-react';
+import interactiveRoomImg from '../assets/images/interactive_learning_room_1793382649733.jpg';
+import cambridgePrepImg from '../assets/images/cambridge_prep_class_1793382648876.jpg';
+import heroSchoolImg from '../assets/images/hero_teaching_school_1793382647995.jpg';
+import cultureImg from '../assets/images/american_british_culture_1793382649209.jpg';
+
+const COURSE_ASSET_MAP: Record<string, string> = {
+  '/src/assets/images/interactive_learning_room_1793382649733.jpg': interactiveRoomImg,
+  '/src/assets/images/cambridge_prep_class_1793382648876.jpg': cambridgePrepImg,
+  '/src/assets/images/hero_teaching_school_1793382647995.jpg': heroSchoolImg,
+  '/src/assets/images/american_british_culture_1793382649209.jpg': cultureImg,
+};
+
+function resolveCourseImage(url?: string): string {
+  if (!url) return interactiveRoomImg;
+  return COURSE_ASSET_MAP[url] || url;
+}
 
 interface CoursesSectionProps {
   courses: Course[];
 }
 
 export const CoursesSection: React.FC<CoursesSectionProps> = ({ courses }) => {
-  const [selectedFilter, setSelectedFilter] = useState<string>('all');
   const [modalCourse, setModalCourse] = useState<Course | null>(null);
-
-  const filters = [
-    { id: 'all', label: 'Todos os Cursos' },
-    { id: 'kids', label: 'Kids & Juniors' },
-    { id: 'teens', label: 'Teens' },
-    { id: 'adults', label: 'Adultos & Geral' },
-    { id: 'cambridge', label: 'Preparatório Cambridge' },
-  ];
-
-  const filteredCourses = courses.filter((course) => {
-    if (selectedFilter === 'all') return true;
-    const lowerName = course.name.toLowerCase();
-    const lowerAge = course.age_group.toLowerCase();
-    const lowerLevel = course.level.toLowerCase();
-
-    if (selectedFilter === 'kids') return lowerName.includes('kids') || lowerAge.includes('criança');
-    if (selectedFilter === 'teens') return lowerName.includes('teen') || lowerAge.includes('adolescente');
-    if (selectedFilter === 'adults') return lowerAge.includes('adult') || lowerName.includes('general') || lowerName.includes('business');
-    if (selectedFilter === 'cambridge') return lowerName.includes('cambridge') || lowerLevel.includes('cambridge');
-    return true;
-  });
 
   return (
     <section id="cursos" className="py-20 bg-slate-50 border-t border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="space-y-3 max-w-2xl">
-            <span className="text-xs uppercase font-extrabold tracking-widest text-orange-600">
-              Formações & Modalidades
-            </span>
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#0f2c59] tracking-tight text-balance">
-              Cursos desenvolvidos para o seu momento de vida.
-            </h2>
-            <p className="text-slate-600 text-base leading-relaxed">
-              Presencial na sede de São Carlos ou 100% online ao vivo. Turmas reduzidas com acompanhamento próximo,
-              respeitando seu ritmo e foco de aprendizagem.
-            </p>
-          </div>
-
-          {/* Interactive filter pills/buttons */}
-          <div className="flex flex-wrap items-center gap-1.5 p-1.5 bg-slate-200/80 rounded-xl self-start md:self-auto">
-            {filters.map((filter) => (
-              <button
-                key={filter.id}
-                onClick={() => setSelectedFilter(filter.id)}
-                className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer whitespace-nowrap ${
-                  selectedFilter === filter.id
-                    ? 'bg-gradient-to-r from-orange-600 to-red-600 text-white shadow-sm'
-                    : 'text-slate-600 hover:text-slate-950'
-                }`}
-              >
-                {filter.label}
-              </button>
-            ))}
-          </div>
+        <div className="text-center max-w-3xl mx-auto space-y-3">
+          <span className="text-xs uppercase font-extrabold tracking-widest text-orange-600 block">
+            Formações & Modalidades
+          </span>
+          <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#0f2c59] tracking-tight text-balance">
+            Cursos desenvolvidos para o seu momento de vida.
+          </h2>
+          <p className="text-slate-600 text-base leading-relaxed">
+            Presencial na sede de São Carlos ou 100% online ao vivo. Turmas reduzidas com acompanhamento próximo,
+            respeitando seu ritmo e foco de aprendizagem.
+          </p>
         </div>
 
         {/* Dynamic Courses Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredCourses.map((course) => (
+          {courses.map((course) => (
             <div
               key={course.id}
               className="bg-white rounded-2xl border border-slate-200 hover:border-orange-300 shadow-sm hover:shadow-md transition-all flex flex-col overflow-hidden group"
@@ -77,7 +52,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ courses }) => {
               {/* Course Image */}
               <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100 relative">
                 <img
-                  src={course.image_url || '/src/assets/images/interactive_learning_room_1793382649733.jpg'}
+                  src={resolveCourseImage(course.image_url)}
                   alt={course.name}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   referrerPolicy="no-referrer"
@@ -101,13 +76,19 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ courses }) => {
                   {/* Metadata line without pills */}
                   <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
                     <span className="text-[#0f2c59] font-bold">{course.age_group}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{course.level}</span>
+                    {course.level && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span>{course.level}</span>
+                      </>
+                    )}
                   </div>
 
-                  <h3 className="font-display font-bold text-xl text-slate-900 group-hover:text-[#0f2c59] transition-colors leading-snug">
-                    {course.name}
-                  </h3>
+                  {course.name && (
+                    <h3 className="font-display font-bold text-xl text-slate-900 group-hover:text-[#0f2c59] transition-colors leading-snug">
+                      {course.name}
+                    </h3>
+                  )}
 
                   <p className="text-slate-600 text-sm line-clamp-3 leading-relaxed">
                     {course.description}
@@ -137,7 +118,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ courses }) => {
 
                   <a
                     href={`https://wa.me/5516994065551?text=Olá!%20Gostaria%20de%20saber%20valores%20e%20horários%20do%20curso%20${encodeURIComponent(
-                      course.name
+                      course.name || course.age_group
                     )}%20na%20Teaching.`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -152,10 +133,10 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ courses }) => {
           ))}
         </div>
 
-        {filteredCourses.length === 0 && (
+        {courses.length === 0 && (
           <div className="text-center py-12 bg-white rounded-2xl border border-slate-200 p-8">
             <BookOpen className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-            <h4 className="text-lg font-bold text-slate-800">Nenhum curso encontrado nesta categoria</h4>
+            <h4 className="text-lg font-bold text-slate-800">Nenhum curso cadastrado no momento</h4>
             <p className="text-sm text-slate-500 mt-1">
               Novos cursos podem ser adicionados pela administração a qualquer momento.
             </p>
@@ -169,8 +150,8 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ courses }) => {
           <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
             <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-900">
               <img
-                src={modalCourse.image_url || '/src/assets/images/interactive_learning_room_1793382649733.jpg'}
-                alt={modalCourse.name}
+                src={resolveCourseImage(modalCourse.image_url)}
+                alt={modalCourse.name || modalCourse.age_group}
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
               />
@@ -190,9 +171,11 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ courses }) => {
                   <span>·</span>
                   <span>{modalCourse.age_group}</span>
                 </div>
-                <h3 className="font-display font-black text-2xl sm:text-3xl text-[#0f2c59]">
-                  {modalCourse.name}
-                </h3>
+                {modalCourse.name && (
+                  <h3 className="font-display font-black text-2xl sm:text-3xl text-[#0f2c59]">
+                    {modalCourse.name}
+                  </h3>
+                )}
               </div>
 
               <div className="space-y-4 text-slate-600 text-sm leading-relaxed">
@@ -207,10 +190,12 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ courses }) => {
 
               {/* Specs Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-4 rounded-xl bg-blue-50/60 border border-blue-200 text-xs">
-                <div>
-                  <span className="text-slate-500 block font-medium">Nível</span>
-                  <span className="font-bold text-[#0f2c59] mt-0.5 block">{modalCourse.level}</span>
-                </div>
+                {modalCourse.level && (
+                  <div>
+                    <span className="text-slate-500 block font-medium">Nível</span>
+                    <span className="font-bold text-[#0f2c59] mt-0.5 block">{modalCourse.level}</span>
+                  </div>
+                )}
                 <div>
                   <span className="text-slate-500 block font-medium">Duração Estimada</span>
                   <span className="font-bold text-[#0f2c59] mt-0.5 block">{modalCourse.duration}</span>
@@ -248,7 +233,7 @@ export const CoursesSection: React.FC<CoursesSectionProps> = ({ courses }) => {
                 </button>
                 <a
                   href={`https://wa.me/5516994065551?text=Olá!%20Gostaria%20de%20me%20matricular%20no%20curso%20${encodeURIComponent(
-                    modalCourse.name
+                    modalCourse.name || modalCourse.age_group
                   )}%20da%20Teaching.`}
                   target="_blank"
                   rel="noopener noreferrer"

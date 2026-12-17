@@ -14,32 +14,6 @@ const WhatsAppIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' 
   </svg>
 );
 
-const USFlagIcon: React.FC<{ className?: string }> = ({ className = 'w-6 h-4' }) => (
-  <svg viewBox="0 0 640 480" className={`${className} rounded-xs shadow-xs shrink-0`} aria-label="Bandeira dos Estados Unidos">
-    <path fill="#bd3d44" d="M0 0h640v480H0" />
-    <path stroke="#fff" strokeWidth="37" d="M0 55.3h640M0 129h640M0 203h640M0 277h640M0 351h640M0 425h640" />
-    <path fill="#192f5d" d="M0 0h364.8v258.5H0" />
-    <g fill="#fff">
-      <circle cx="46" cy="36" r="10" /><circle cx="106" cy="36" r="10" /><circle cx="166" cy="36" r="10" /><circle cx="226" cy="36" r="10" /><circle cx="286" cy="36" r="10" />
-      <circle cx="76" cy="74" r="10" /><circle cx="136" cy="74" r="10" /><circle cx="196" cy="74" r="10" /><circle cx="256" cy="74" r="10" /><circle cx="316" cy="74" r="10" />
-      <circle cx="46" cy="112" r="10" /><circle cx="106" cy="112" r="10" /><circle cx="166" cy="112" r="10" /><circle cx="226" cy="112" r="10" /><circle cx="286" cy="112" r="10" />
-      <circle cx="76" cy="150" r="10" /><circle cx="136" cy="150" r="10" /><circle cx="196" cy="150" r="10" /><circle cx="256" cy="150" r="10" /><circle cx="316" cy="150" r="10" />
-      <circle cx="46" cy="188" r="10" /><circle cx="106" cy="188" r="10" /><circle cx="166" cy="188" r="10" /><circle cx="226" cy="188" r="10" /><circle cx="286" cy="188" r="10" />
-      <circle cx="76" cy="224" r="10" /><circle cx="136" cy="224" r="10" /><circle cx="196" cy="224" r="10" /><circle cx="256" cy="224" r="10" /><circle cx="316" cy="224" r="10" />
-    </g>
-  </svg>
-);
-
-const UKFlagIcon: React.FC<{ className?: string }> = ({ className = 'w-6 h-4' }) => (
-  <svg viewBox="0 0 640 480" className={`${className} rounded-xs shadow-xs shrink-0`} aria-label="Bandeira do Reino Unido">
-    <path fill="#012169" d="M0 0h640v480H0z" />
-    <path fill="#FFF" d="m75 0 244 181L562 0h78v62L400 241l240 178v61h-80L320 301 81 480H0v-60l239-178L0 64V0h75z" />
-    <path fill="#C8102E" d="m424 281 216 159v40L369 281h55zm-184 20 6 35L54 480H0l240-179zM640 0v3L391 191l2-44L590 0h50zM0 0l239 176h-60L0 42V0z" />
-    <path fill="#FFF" d="M241 0v480h160V0H241zM0 160v160h640V160H0z" />
-    <path fill="#C8102E" d="M0 193v96h640v-96H0zM273 0v480h96V0h-96z" />
-  </svg>
-);
-
 export const Hero: React.FC<HeroProps> = ({ settings }) => {
   const [openBoxes, setOpenBoxes] = useState<Record<string, boolean>>({});
 
@@ -54,7 +28,7 @@ export const Hero: React.FC<HeroProps> = ({ settings }) => {
     {
       title: 'Kids',
       icon: Smile,
-      text: 'Trabalhamos com aulas dinâmicas, interativas e lúdicas.\nO aluno evolui a cada etapa no entendimento, compreensão e fala',
+      text: 'Trabalhamos com aulas dinâmicas, interativas e lúdicas.\nO aluno evolui a cada etapa no entendimento, compreensão e fala.',
       squareColor: 'bg-orange-500 text-white border-orange-400/50',
     },
     {
@@ -106,21 +80,18 @@ export const Hero: React.FC<HeroProps> = ({ settings }) => {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col items-center space-y-10">
-        {/* Centered School Title / Logo Header */}
-        <div className="text-center flex flex-col items-center space-y-4 max-w-3xl mx-auto">
-          <div className="space-y-2 flex flex-col items-center">
-            <h1 className="font-display font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#0f2c59]">
-              {settings.school_name || 'Teaching'}
-            </h1>
-            <div className="flex items-center justify-center gap-2.5 flex-wrap">
-              <p className="font-display font-bold text-base sm:text-xl text-orange-600 tracking-wide uppercase">
-                American and British English
-              </p>
-              <div className="inline-flex items-center gap-1.5">
-                <USFlagIcon />
-                <UKFlagIcon />
-              </div>
-            </div>
+        {/* Centered Official Teaching Logo Header */}
+        <div className="text-center flex flex-col items-center space-y-5 max-w-3xl mx-auto">
+          <h1 className="sr-only">
+            {settings.school_name || 'Teaching'} — American and British English
+          </h1>
+
+          <div className="w-full flex justify-center overflow-hidden">
+            <img
+              src="/assets/aistudio/WhatsApp_Image_2026-12-17_at_19.57.00__1__6fd174cb.jpeg"
+              alt="Teaching — American and British English"
+              className="w-[320px] sm:w-[440px] md:w-[500px] max-w-full h-auto object-contain mix-blend-multiply -mt-[6%] -mb-[10%] select-none"
+            />
           </div>
 
           {/* Centered Dark-Blue Pill with White Text: Inglês para todas as idades • Presencial e online */}

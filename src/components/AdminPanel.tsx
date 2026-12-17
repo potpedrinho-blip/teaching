@@ -1040,7 +1040,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onClose, onRefreshData }
                         </div>
 
                         <h4 className="font-display font-bold text-lg text-slate-900">
-                          {course.name}
+                          {course.name || course.age_group}
                         </h4>
 
                         <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
@@ -1049,7 +1049,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onClose, onRefreshData }
                       </div>
 
                       <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-                        <span>Nível: <strong className="text-slate-800">{course.level}</strong></span>
+                        <span>Nível: <strong className="text-slate-800">{course.level || 'Todos os níveis'}</strong></span>
                         <span>Duração: <strong className="text-slate-800">{course.duration}</strong></span>
                       </div>
                     </div>

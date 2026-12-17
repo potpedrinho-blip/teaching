@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, ExternalLink, CheckCircle2, Globe2, MessageCircle } from 'lucide-react';
+import { ExternalLink, CheckCircle2, Globe2, MessageCircle } from 'lucide-react';
 
 export const CertificationsSection: React.FC = () => {
   const cefrLevels = [
@@ -52,13 +52,8 @@ export const CertificationsSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Page Title in Orange + Subtitle in Navy Blue (Matching Sketch 4 Notes) */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-orange-200 text-orange-600 text-xs font-extrabold uppercase tracking-wider shadow-xs">
-            <Award className="w-4 h-4 text-orange-600" />
-            <span>Referência Internacional</span>
-          </div>
-
           <h2 className="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-orange-600 tracking-tight">
-            Certificações Internacionais
+            Preparatórios Certificações Internacionais
           </h2>
 
           <p className="text-base sm:text-lg text-[#0f2c59] font-semibold leading-relaxed">
@@ -79,8 +74,7 @@ export const CertificationsSection: React.FC = () => {
           </div>
 
           <p className="text-sm sm:text-base text-[#0f2c59]/90 font-medium leading-relaxed">
-            O aluno alcança o nível de conhecimento e é preparado para alcançar a Certificação Internacional que pretende —{' '}
-            <strong className="font-bold text-[#0f2c59]">Cambridge, TOEFL iBT, TOEIC e outras</strong>.
+            O aluno alcança o nível de conhecimento e é preparado para alcançar a Certificação com seu objetivo.
           </p>
         </div>
 
@@ -101,8 +95,7 @@ export const CertificationsSection: React.FC = () => {
                 </div>
               </div>
               <p className="text-sm text-[#0f2c59] font-medium leading-relaxed pt-2">
-                Cada etapa da nossa metodologia conduz você de forma estruturada pelo Quadro Comum Europeu (CEFR),
-                garantindo base sólida para comprovar sua proficiência no Brasil e no exterior.
+                O aluno é orientado de acordo com o planejamento de estudos, com base no Quadro Comum Europeu (CEFR) para alcançar o nível de conhecimento pretendido.
               </p>
             </div>
 
@@ -168,6 +161,10 @@ export const CertificationsSection: React.FC = () => {
             ))}
           </div>
         </div>
+
+        <p className="text-xs sm:text-sm text-[#0f2c59]/75 font-semibold text-center">
+          Fonte utilizada como referência: São Paulo Open Centre.
+        </p>
       </div>
     </section>
   );

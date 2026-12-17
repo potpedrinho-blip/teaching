@@ -1,26 +1,8 @@
 import React, { useState } from 'react';
-import { Plus, Minus, Heart, Compass, BookOpen, MessageCircle } from 'lucide-react';
+import { Plus, Minus, MessageCircle } from 'lucide-react';
 
 export const DifferentialsAndFAQ: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-  const differentials = [
-    {
-      title: 'Atendimento com empatia e acolhimento',
-      desc: 'Cuidamos de cada aluno com atenção humana e respeito ao seu momento, criando segurança para falar sem medo.',
-      icon: Heart,
-    },
-    {
-      title: 'Atendemos todas as necessidades e expectativas do aluno',
-      desc: 'Planejamento personalizado para metas acadêmicas, profissionais, intercâmbio, viagens ou fluência geral.',
-      icon: Compass,
-    },
-    {
-      title: 'Orientações completas para plena autonomia do idioma',
-      desc: 'O aluno recebe todas as orientações de estudos para evoluir de forma consistente e alcançar independência no inglês.',
-      icon: BookOpen,
-    },
-  ];
 
   const faqs = [
     {
@@ -52,51 +34,8 @@ export const DifferentialsAndFAQ: React.FC = () => {
 
   return (
     <div className="bg-slate-100 border-t border-slate-200">
-      {/* 1. NOSSOS DIFERENCIAIS */}
-      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <span className="text-xs uppercase font-extrabold tracking-widest text-orange-600">
-            Nossos Diferenciais
-          </span>
-          <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#0f2c59] tracking-tight text-balance">
-            Por que estudar na Teaching?
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {differentials.map((item, idx) => {
-            const Icon = item.icon;
-            const colorStyles = [
-              'bg-orange-50 border-orange-200 text-orange-600',
-              'bg-blue-50 border-blue-200 text-[#0f2c59]',
-              'bg-red-50 border-red-200 text-red-600',
-            ];
-            const activeColor = colorStyles[idx % colorStyles.length];
-
-            return (
-              <div
-                key={idx}
-                className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-orange-300 transition-all flex flex-col gap-4"
-              >
-                <div className={`w-12 h-12 rounded-xl border flex items-center justify-center shrink-0 ${activeColor}`}>
-                  <Icon className="w-6 h-6" />
-                </div>
-                <div className="space-y-2">
-                  <h3 className="font-display font-bold text-lg text-[#0f2c59] leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-[#0f2c59]/80 leading-relaxed">
-                    {item.desc}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* 2. PÁGINA 5: PERGUNTAS FREQUENTES (Fundo cinza-claro, título em laranja, perguntas em azul marinho) */}
-      <section id="faq" className="py-16 lg:py-20 bg-slate-100 border-t border-slate-200/80">
+      {/* PÁGINA 5: PERGUNTAS FREQUENTES (Fundo cinza-claro, título em laranja, perguntas em azul marinho) */}
+      <section id="faq" className="py-16 lg:py-20 bg-slate-100">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="text-center space-y-3">
             <h2 className="font-display font-black text-3xl sm:text-4xl lg:text-5xl text-orange-600 tracking-tight">

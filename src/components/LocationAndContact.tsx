@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MapPin, Phone, Instagram, Send, Navigation, Clock, CheckCircle2, MessageSquare, ExternalLink } from 'lucide-react';
+import { MapPin, Instagram, Send, Navigation, Clock, CheckCircle2, ExternalLink } from 'lucide-react';
 import { SiteSettings } from '../types/database';
 
 interface LocationAndContactProps {
@@ -35,7 +35,7 @@ export const LocationAndContact: React.FC<LocationAndContactProps> = ({ settings
             Venha Nos Conhecer
           </span>
           <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#0f2c59] tracking-tight text-balance">
-            Localização e Contato Oficial
+            Localização e Contato
           </h2>
           <p className="text-slate-600 text-base leading-relaxed">
             Estamos situados em ponto nobre e de fácil acesso em São Carlos, com estacionamento e salas climatizadas.
@@ -79,23 +79,6 @@ export const LocationAndContact: React.FC<LocationAndContactProps> = ({ settings
 
               {/* Contact Channels */}
               <div className="space-y-3">
-                <a
-                  href="https://wa.me/5516994065551?text=Olá!%20Conheci%20a%20Teaching%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20as%20matrículas."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-4 rounded-xl border border-emerald-200 bg-emerald-50/60 hover:bg-emerald-100/70 flex items-center justify-between transition-colors group shadow-xs"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-emerald-600 text-white flex items-center justify-center">
-                      <MessageSquare className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <div className="text-xs text-emerald-800 font-bold uppercase">WhatsApp Oficial</div>
-                      <div className="text-sm font-black text-slate-900">+55 (16) 99406-5551</div>
-                    </div>
-                  </div>
-                  <span className="text-xs font-bold text-emerald-700 group-hover:underline">Conversar</span>
-                </a>
 
                 <a
                   href="https://www.instagram.com/teaching.ensinodeingles/"
@@ -121,7 +104,7 @@ export const LocationAndContact: React.FC<LocationAndContactProps> = ({ settings
                   </div>
                   <div>
                     <div className="text-xs text-slate-500 font-semibold uppercase">Horário de Atendimento</div>
-                    <div className="text-xs text-slate-700 font-medium">Segunda a Sexta: 08h às 21h • Sábados: 08h às 13h</div>
+                    <div className="text-xs text-slate-700 font-medium">Seg. às Sex. das 09h às 20h30 e Sábados das 08h às 13h.</div>
                   </div>
                 </div>
               </div>
@@ -136,10 +119,10 @@ export const LocationAndContact: React.FC<LocationAndContactProps> = ({ settings
                   Agende sua Aula Experimental
                 </span>
                 <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-white">
-                  Dê o primeiro passo para falar inglês sem medo.
+                  Dê o primeiro passo para falar inglês.
                 </h3>
                 <p className="text-slate-200 text-sm">
-                  Preencha o formulário abaixo para receber nossa grade completa de horários e valores pelo WhatsApp.
+                  Preencha o formulário abaixo e receba nosso atendimento.
                 </p>
               </div>
 
@@ -234,7 +217,7 @@ export const LocationAndContact: React.FC<LocationAndContactProps> = ({ settings
                   </div>
 
                   <div className="text-center text-[11px] text-slate-300 pt-2">
-                    Ao enviar, você concorda com o contato da equipe da Teaching. Seus dados estão protegidos sob nossa política de privacidade (LGPD).
+                    Ao enviar, você concorda com o contato da equipe da Teaching. Seus dados estão protegidos sob à política de privacidade (LGPD).
                   </div>
                 </form>
               )}

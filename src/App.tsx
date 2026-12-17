@@ -78,14 +78,14 @@ export default function App() {
         {/* Página 2: Modalidades de Ensino */}
         <ModalidadesSection />
 
+        {/* Cursos Cadastrados pela Escola (Dynamic from database) */}
+        <CoursesSection courses={courses} />
+
         {/* Sobre a Teaching, Metodologia, American & British & Cambridge */}
         <AboutSection settings={settings} />
 
         {/* Página 4: Certificações Internacionais & CEFR */}
         <CertificationsSection />
-
-        {/* Cursos Cadastrados pela Escola (Dynamic from database) */}
-        <CoursesSection courses={courses} />
 
         {/* Galeria de Fotos da Escola e Ambientes de Aula */}
         <GallerySection />

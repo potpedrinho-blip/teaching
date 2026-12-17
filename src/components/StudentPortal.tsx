@@ -671,7 +671,7 @@ export const StudentPortal: React.FC<StudentPortalProps> = ({ onClose }) => {
                     <div>
                       <span className="text-slate-500 block">Curso Matriculado</span>
                       <strong className="text-slate-900 text-sm font-display block">
-                        {studentCourse?.name || 'Não informado'}
+                        {studentCourse?.name || studentCourse?.age_group || 'Não informado'}
                       </strong>
                     </div>
                     <div>
