@@ -72,10 +72,6 @@ export const CertificationsSection: React.FC = () => {
               <ExternalLink className="w-3.5 h-3.5 text-orange-600 shrink-0" />
             </a>
           </div>
-
-          <p className="text-sm sm:text-base text-[#0f2c59]/90 font-medium leading-relaxed">
-            O aluno alcança o nível de conhecimento e é preparado para alcançar a Certificação com seu objetivo.
-          </p>
         </div>
 
         {/* Main Sketch 4 Layout: "Alcance / Seja Proficiente" -> Levels & Equivalent Certifications */}

@@ -37,9 +37,6 @@ export const LocationAndContact: React.FC<LocationAndContactProps> = ({ settings
           <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-[#0f2c59] tracking-tight text-balance">
             Localização e Contato
           </h2>
-          <p className="text-slate-600 text-base leading-relaxed">
-            Estamos situados em ponto nobre e de fácil acesso em São Carlos, com estacionamento e salas climatizadas.
-          </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
@@ -212,12 +209,12 @@ export const LocationAndContact: React.FC<LocationAndContactProps> = ({ settings
                       className="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-500 hover:to-red-500 text-white font-bold text-sm transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer border border-orange-400/40"
                     >
                       <Send className="w-4 h-4" />
-                      <span>Falar com a Teaching no WhatsApp Oficial</span>
+                      <span>Falar com a Teaching no WhatsApp</span>
                     </button>
                   </div>
 
                   <div className="text-center text-[11px] text-slate-300 pt-2">
-                    Ao enviar, você concorda com o contato da equipe da Teaching. Seus dados estão protegidos sob à política de privacidade (LGPD).
+                    Ao enviar, você concorda com os termos de contato de acordo com a Lei de Política de Privacidade.
                   </div>
                 </form>
               )}

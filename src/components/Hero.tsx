@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Sparkles, Globe2, Briefcase, Plane, MessageSquare, Smile, GraduationCap, ChevronDown, ChevronUp } from 'lucide-react';
 import { SiteSettings } from '../types/database';
 import heroSchoolImg from '../assets/images/hero_teaching_school_1793382647995.jpg';
+import teachingLogoImg from '../assets/images/teaching_logo_transparent.png';
 
 interface HeroProps {
   settings: SiteSettings;
@@ -28,7 +29,7 @@ export const Hero: React.FC<HeroProps> = ({ settings }) => {
     {
       title: 'Kids',
       icon: Smile,
-      text: 'Trabalhamos com aulas dinâmicas, interativas e lúdicas.\nO aluno evolui a cada etapa no entendimento, compreensão e fala.',
+      text: 'Trabalhamos com aulas dinâmicas, interativas e lúdicas. O aluno evolui a cada etapa no entendimento, compreensão e fala.',
       squareColor: 'bg-orange-500 text-white border-orange-400/50',
     },
     {
@@ -58,7 +59,7 @@ export const Hero: React.FC<HeroProps> = ({ settings }) => {
     {
       title: 'Conversação',
       icon: MessageSquare,
-      text: 'Aulas focadas no listening e speaking.\nTodas as aulas da Teaching são focadas no entendimento, no ouvir e no falar. Para aulas focadas somente na conversação, orientamos para alunos a partir do intermediário.',
+      text: 'Aulas focadas no listening e speaking.\nTodas as aulas da Teaching são focadas no entendimento, no ouvir e no falar. Para aulas focadas somente na conversação, orientamos para alunos a partir do nível de conhecimento intermediário.',
       squareColor: 'bg-red-600 text-white border-red-400/50',
     },
   ];
@@ -86,11 +87,11 @@ export const Hero: React.FC<HeroProps> = ({ settings }) => {
             {settings.school_name || 'Teaching'} — American and British English
           </h1>
 
-          <div className="w-full flex justify-center overflow-hidden">
+          <div className="w-full flex justify-center py-2">
             <img
-              src="/assets/aistudio/WhatsApp_Image_2026-12-17_at_19.57.00__1__6fd174cb.jpeg"
+              src={teachingLogoImg}
               alt="Teaching — American and British English"
-              className="w-[320px] sm:w-[440px] md:w-[500px] max-w-full h-auto object-contain mix-blend-multiply -mt-[6%] -mb-[10%] select-none"
+              className="w-[300px] sm:w-[420px] md:w-[480px] max-w-full h-auto object-contain select-none"
             />
           </div>
 

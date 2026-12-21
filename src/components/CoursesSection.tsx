@@ -5,12 +5,18 @@ import interactiveRoomImg from '../assets/images/interactive_learning_room_17933
 import cambridgePrepImg from '../assets/images/cambridge_prep_class_1793382648876.jpg';
 import heroSchoolImg from '../assets/images/hero_teaching_school_1793382647995.jpg';
 import cultureImg from '../assets/images/american_british_culture_1793382649209.jpg';
+import teensClassImg from '../assets/images/teens_english_class_1797895703951.jpg';
+import adultsClassImg from '../assets/images/adults_english_class_1797895741463.jpg';
+import kidsClassImg from '../assets/images/kids_english_class_1797895782974.jpg';
 
 const COURSE_ASSET_MAP: Record<string, string> = {
   '/src/assets/images/interactive_learning_room_1793382649733.jpg': interactiveRoomImg,
   '/src/assets/images/cambridge_prep_class_1793382648876.jpg': cambridgePrepImg,
   '/src/assets/images/hero_teaching_school_1793382647995.jpg': heroSchoolImg,
   '/src/assets/images/american_british_culture_1793382649209.jpg': cultureImg,
+  '/src/assets/images/teens_english_class_1797895703951.jpg': teensClassImg,
+  '/src/assets/images/adults_english_class_1797895741463.jpg': adultsClassImg,
+  '/src/assets/images/kids_english_class_1797895782974.jpg': kidsClassImg,
 };
 
 function resolveCourseImage(url?: string): string {

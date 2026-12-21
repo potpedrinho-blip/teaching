@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, Minus, MessageCircle } from 'lucide-react';
+import { Plus, Minus } from 'lucide-react';
 
 export const DifferentialsAndFAQ: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -8,12 +8,12 @@ export const DifferentialsAndFAQ: React.FC = () => {
     {
       question: 'Como buscar pela melhor proposta de ensino?',
       answer:
-        'A melhor proposta é aquela que respeita o seu perfil, sua faixa etária, sua disponibilidade de tempo e seus objetivos. Na Teaching, realizamos uma conversa acolhedora para entender suas expectativas (Kids, Teens, Adults, Business, Intercâmbio ou Conversação) e indicar o formato ideal entre aulas presenciais, online ao vivo, particulares ou em grupos.',
+        'A melhor proposta de acordo com seu perfil, sua faixa etária, sua disponibilidade de tempo e seus objetivos.',
     },
     {
       question: 'Como saber meu nível de Inglês?',
       answer:
-        'Seguimos o Quadro Comum Europeu (CEFR — A1 ao C2), referência internacional de nível de conhecimento e carga horária. Antes da matrícula, nossa equipe realiza uma avaliação diagnóstica acolhedora (sem pressão) para identificar seu nível atual de entendimento, fala, audição, leitura e escrita.',
+        'Seguimos o Quadro Comum Europeu (CEFR - A1 ao C2), referência internacional de nível de conhecimento e carga horária. Antes da matrícula, nossa equipe realiza uma avaliação para identificar o nível de conhecimento na fala, audição, leitura e escrita.',
     },
     {
       question: 'Quanto tempo consigo me formar em Inglês?',
@@ -21,14 +21,14 @@ export const DifferentialsAndFAQ: React.FC = () => {
         'O tempo varia conforme o nível inicial do aluno, a carga horária semanal escolhida e a dedicação às orientações de estudo. Como trabalhamos de acordo com o Quadro Comum Europeu (CEFR), cada etapa possui metas claras para que você evolua com consistência até alcançar a plena autonomia do idioma.',
     },
     {
-      question: 'Como alcançar um certificado e quanto tempo?',
+      question: 'Como alcançar um certificado e em quanto tempo?',
       answer:
-        'Na Teaching, o aluno desenvolve o nível de conhecimento necessário segundo o Quadro Comum Europeu e recebe preparação direcionada para a Certificação Internacional que pretende — como Cambridge, TOEFL iBT, TOEIC e outras. O prazo depende do nível atual do estudante e do exame desejado; nossa equipe monta um planejamento personalizado para essa conquista.',
+        'Na Teaching, o aluno desenvolve o nível de conhecimento necessário segundo o Quadro Comum Europeu e recebe preparação direcionada para a Certificação Internacional que pretende — como Cambridge, TOEFL iBT, TOEIC e outras. O prazo depende do nível atual do estudante e do exame pretendido.',
     },
     {
       question: 'Quanto custa um curso de Inglês?',
       answer:
-        'O investimento varia de acordo com o programa (Kids, Teens, Adults, Business, Intercâmbio ou Conversação), a modalidade escolhida (Presencial, Online ao vivo, Particular ou em Grupo) e a carga horária ideal para a sua rotina. Fale conosco pelo WhatsApp para receber uma proposta personalizada para a sua necessidade.',
+        'O investimento varia de acordo com o curso (Kids, Teens, Adults, Business, Intercâmbio ou Conversação), a modalidade escolhida (Presencial, Online ao vivo, Particular ou em Grupo) e a carga horária ideal para a sua rotina. Fale conosco pelo WhatsApp para receber uma proposta personalizada para a sua necessidade.',
     },
   ];
 
@@ -74,21 +74,8 @@ export const DifferentialsAndFAQ: React.FC = () => {
                   </button>
 
                   {isOpen && (
-                    <div className="px-5 sm:px-6 pb-6 pt-2 text-[#0f2c59]/90 text-sm sm:text-base leading-relaxed border-t border-slate-100 space-y-3">
+                    <div className="px-5 sm:px-6 pb-6 pt-2 text-[#0f2c59]/90 text-sm sm:text-base leading-relaxed border-t border-slate-100">
                       <p>{faq.answer}</p>
-                      <div>
-                        <a
-                          href={`https://wa.me/5516994065551?text=${encodeURIComponent(
-                            `Olá! Vi as Perguntas Frequentes no site da Teaching e gostaria de saber: ${faq.question}`
-                          )}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-orange-600 hover:text-orange-700 hover:underline"
-                        >
-                          <MessageCircle className="w-3.5 h-3.5" />
-                          <span>Tirar essa dúvida no WhatsApp</span>
-                        </a>
-                      </div>
                     </div>
                   )}
                 </div>

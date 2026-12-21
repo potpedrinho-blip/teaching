@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, Compass, HeartHandshake, Mic2, Layers, MessageCircle } from 'lucide-react';
+import { Compass, HeartHandshake, MessageCircle } from 'lucide-react';
 import { SiteSettings } from '../types/database';
 import cambridgePrepImg from '../assets/images/cambridge_prep_class_1793382648876.jpg';
 
@@ -32,67 +32,6 @@ export const AboutSection: React.FC<AboutSectionProps> = () => {
                   Buscamos atender as metas e objetivos dos alunos
                 </span>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. NOSSA METODOLOGIA */}
-      <section id="metodologia" className="bg-[#0a1c36] text-white py-20 border-y border-blue-950">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="text-center max-w-3xl mx-auto">
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-white tracking-tight text-balance">
-              Proposta de Ensino
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="p-6 rounded-2xl bg-blue-950/70 border border-blue-800/80 space-y-4 hover:border-orange-500/50 transition-colors">
-              <div className="w-12 h-12 rounded-xl bg-orange-500/20 border border-orange-500/40 flex items-center justify-center text-orange-400">
-                <Mic2 className="w-6 h-6" />
-              </div>
-              <h3 className="font-display font-bold text-lg text-white">
-                01. Entendimento e Fala
-              </h3>
-              <p className="text-sm text-slate-300 leading-relaxed">
-                Desenvolvimento contínuo no entendimento, compreensão auditiva (listening) e comunicação oral (speaking).
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-blue-950/70 border border-blue-800/80 space-y-4 hover:border-red-500/50 transition-colors">
-              <div className="w-12 h-12 rounded-xl bg-red-500/20 border border-red-500/40 flex items-center justify-center text-red-400">
-                <HeartHandshake className="w-6 h-6" />
-              </div>
-              <h3 className="font-display font-bold text-lg text-white">
-                02. Empatia e Acolhimento
-              </h3>
-              <p className="text-sm text-slate-300 leading-relaxed">
-                Atendimento humanizado que respeita as necessidades, o tempo e as expectativas individuais de cada aluno.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-blue-950/70 border border-blue-800/80 space-y-4 hover:border-blue-400/50 transition-colors">
-              <div className="w-12 h-12 rounded-xl bg-blue-500/20 border border-blue-500/40 flex items-center justify-center text-blue-300">
-                <Layers className="w-6 h-6" />
-              </div>
-              <h3 className="font-display font-bold text-lg text-white">
-                03. Planejamento & Autonomia
-              </h3>
-              <p className="text-sm text-slate-300 leading-relaxed">
-                O aluno recebe orientação de estudos completa para alcançar a plena autonomia no idioma.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-blue-950/70 border border-blue-800/80 space-y-4 hover:border-amber-400/50 transition-colors">
-              <div className="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-300">
-                <Award className="w-6 h-6" />
-              </div>
-              <h3 className="font-display font-bold text-lg text-white">
-                04. Certificações
-              </h3>
-              <p className="text-sm text-slate-300 leading-relaxed">
-                Progressão estruturada pelo Quadro Comum Europeu preparando para Cambridge, TOEFL iBT, TOEIC e outras.
-              </p>
             </div>
           </div>
         </div>
