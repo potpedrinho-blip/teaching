@@ -1,31 +1,28 @@
 import React from 'react';
 import { MapPin } from 'lucide-react';
-import heroSchoolImg from '../assets/images/hero_teaching_school_1793382647995.jpg';
-import cambridgePrepImg from '../assets/images/cambridge_prep_class_1793382648876.jpg';
-import cultureImg from '../assets/images/american_british_culture_1793382649209.jpg';
-import interactiveRoomImg from '../assets/images/interactive_learning_room_1793382649733.jpg';
+import teachingFachadaHorizontal from '../assets/images/teaching_fachada_horizontal.jpg';
 
 export const GallerySection: React.FC = () => {
-  const photos = [
+  const verticalPhotos = [
     {
-      src: heroSchoolImg,
-      alt: 'Teaching — Espaço da escola',
-      aspect: 'col-span-1 md:col-span-2 lg:col-span-2 row-span-2',
+      src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_15.49.22_5cf2478c.jpeg',
+      alt: 'Fachada Teaching — Placa e número 2490',
+      position: 'object-center',
     },
     {
-      src: cambridgePrepImg,
-      alt: 'Teaching — Sala de aula',
-      aspect: 'col-span-1 md:col-span-1 lg:col-span-1',
+      src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_15.49.22__1__04a3eb26.jpeg',
+      alt: 'Entrada da escola Teaching',
+      position: 'object-[center_65%]',
     },
     {
-      src: cultureImg,
-      alt: 'Teaching — Ambiente de estudos',
-      aspect: 'col-span-1 md:col-span-1 lg:col-span-1',
+      src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_15.49.22__2__27578261.jpeg',
+      alt: 'Sala de reuniões e conversação da Teaching',
+      position: 'object-[center_60%]',
     },
     {
-      src: interactiveRoomImg,
-      alt: 'Teaching — Espaço interativo',
-      aspect: 'col-span-1 md:col-span-2 lg:col-span-2',
+      src: '/assets/aistudio/WhatsApp_Image_2026-12-22_at_15.49.22__3__71446398.jpeg',
+      alt: 'Sala de aula da Teaching',
+      position: 'object-center',
     },
   ];
 
@@ -51,23 +48,36 @@ export const GallerySection: React.FC = () => {
           </div>
         </div>
 
-        {/* Mosaic Photo Grid (sem legenda) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {photos.map((item, idx) => (
-            <div
-              key={idx}
-              className={`group relative rounded-2xl overflow-hidden border border-blue-900 bg-blue-950 shadow-xl ${item.aspect}`}
-            >
-              <div className="w-full h-72 sm:h-80 lg:h-full min-h-[280px] overflow-hidden">
-                <img
-                  src={item.src}
-                  alt={item.alt}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  referrerPolicy="no-referrer"
-                />
-              </div>
+        {/* Real School Photos Grid (sem legenda) */}
+        <div className="space-y-6">
+          {/* Featured wide exterior facade photo (corrigida na horizontal) */}
+          <div className="group relative rounded-2xl overflow-hidden border border-blue-900 bg-blue-950 shadow-xl">
+            <div className="w-full aspect-[16/9] max-h-[520px] overflow-hidden">
+              <img
+                src={teachingFachadaHorizontal}
+                alt="Fachada da escola Teaching — Avenida Doutor Carlos Botelho, 2490"
+                className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-700"
+              />
             </div>
-          ))}
+          </div>
+
+          {/* 4 portrait real school photos */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {verticalPhotos.map((item, idx) => (
+              <div
+                key={idx}
+                className="group relative rounded-2xl overflow-hidden border border-blue-900 bg-blue-950 shadow-xl"
+              >
+                <div className="w-full aspect-[3/4] overflow-hidden">
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    className={`w-full h-full object-cover ${item.position} group-hover:scale-105 transition-transform duration-700`}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
